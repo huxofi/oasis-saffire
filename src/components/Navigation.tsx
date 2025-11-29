@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { Menu, X } from 'lucide-react';
+import { Menu, X, MessageCircle } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 
 const Navigation = () => {
@@ -62,13 +62,20 @@ const Navigation = () => {
                 {link.name}
               </Link>
             ))}
-            <Button
-              variant="default"
-              size="sm"
-              className="bg-luxury-gold hover:bg-luxury-gold/90 text-luxury-charcoal"
+            <a
+              href="https://wa.me/447353771750"
+              target="_blank"
+              rel="noreferrer"
             >
-              Get in Touch
-            </Button>
+              <Button
+                variant="default"
+                size="sm"
+                className="bg-[#25D366] hover:bg-[#1EB25A] text-white flex items-center gap-2"
+              >
+                <MessageCircle size={16} />
+                <span>WhatsApp Us</span>
+              </Button>
+            </a>
           </div>
 
           {/* Mobile Menu Button */}
@@ -84,24 +91,38 @@ const Navigation = () => {
 
         {/* Mobile Navigation */}
         {isMobileMenuOpen && (
-          <div className="md:hidden py-4 bg-background border-t border-border">
-            {navLinks.map((link) => (
-              <Link
-                key={link.path}
-                to={link.path}
-                className={`block py-3 text-sm font-medium transition-luxury hover:text-luxury-gold ${
-                  location.pathname === link.path
-                    ? 'text-luxury-gold'
-                    : 'text-luxury-charcoal'
-                }`}
-                onClick={() => setIsMobileMenuOpen(false)}
+          <div className="md:hidden pb-4 bg-gradient-to-b from-black/80 via-black/80 to-black/60">
+            <div className="mt-2 rounded-2xl bg-background/95 shadow-xl border border-border/70 px-4 py-4 space-y-1">
+              {navLinks.map((link) => (
+                <Link
+                  key={link.path}
+                  to={link.path}
+                  className={`flex items-center justify-between py-3 text-base font-medium transition-luxury border-b last:border-b-0 ${
+                    location.pathname === link.path
+                      ? 'text-luxury-gold'
+                      : 'text-luxury-charcoal'
+                  }`}
+                  onClick={() => setIsMobileMenuOpen(false)}
+                >
+                  <span>{link.name}</span>
+                </Link>
+              ))}
+              <a
+                href="https://wa.me/447353771750"
+                target="_blank"
+                rel="noreferrer"
+                className="block pt-3"
               >
-                {link.name}
-              </Link>
-            ))}
-            <Button variant="default" size="sm" className="mt-4 w-full bg-luxury-gold hover:bg-luxury-gold/90">
-              Get in Touch
-            </Button>
+                <Button
+                  variant="default"
+                  size="sm"
+                  className="w-full bg-[#25D366] hover:bg-[#1EB25A] text-white flex items-center justify-center gap-2 rounded-full"
+                >
+                  <MessageCircle size={16} />
+                  <span>WhatsApp Us</span>
+                </Button>
+              </a>
+            </div>
           </div>
         )}
       </div>

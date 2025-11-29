@@ -4,9 +4,14 @@ import { Button } from '@/components/ui/button';
 
 interface PropertyCardProps {
   property: Property;
+  onViewDetails?: (property: Property) => void;
 }
 
-const PropertyCard = ({ property }: PropertyCardProps) => {
+const PropertyCard = ({ property, onViewDetails }: PropertyCardProps) => {
+  const typeLabel = property.type
+    ? property.type.charAt(0).toUpperCase() + property.type.slice(1)
+    : 'Property';
+
   return (
     <div className="group bg-card rounded-lg overflow-hidden shadow-luxury hover:shadow-xl transition-luxury transform hover:-translate-y-2">
       <div className="relative h-64 overflow-hidden">
@@ -16,7 +21,7 @@ const PropertyCard = ({ property }: PropertyCardProps) => {
           className="w-full h-full object-cover transition-luxury group-hover:scale-110"
         />
         <div className="absolute top-4 right-4 bg-luxury-gold text-white px-3 py-1 rounded text-sm font-medium">
-          {property.type.charAt(0).toUpperCase() + property.type.slice(1)}
+          {typeLabel}
         </div>
       </div>
       
@@ -45,7 +50,13 @@ const PropertyCard = ({ property }: PropertyCardProps) => {
             <p className="text-xs text-muted-foreground">Starting Price</p>
             <p className="text-xl font-serif font-bold text-luxury-gold">{property.price}</p>
           </div>
-          <Button variant="outline" size="sm" className="border-luxury-gold text-luxury-gold hover:bg-luxury-gold hover:text-white">
+          <Button
+            type="button"
+            variant="outline"
+            size="sm"
+            className="border-luxury-gold text-luxury-gold hover:bg-luxury-gold hover:text-white"
+            onClick={() => onViewDetails?.(property)}
+          >
             View Details
           </Button>
         </div>
